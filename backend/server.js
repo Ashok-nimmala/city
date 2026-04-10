@@ -214,8 +214,8 @@ app.post('/api/payment/confirm', auth, async (req, res) => {
 // Healthcheck
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
-// Root route - Welcome page
-app.get('/', (req, res) => {
+// Status page
+app.get('/api/status', (req, res) => {
   res.send(`
     <!DOCTYPE html>
     <html>
@@ -248,7 +248,7 @@ app.get('/', (req, res) => {
         <div class="endpoint"><strong>GET</strong> /api/bookings - Get bookings (requires auth)</div>
         
         <h2>🌐 Frontend:</h2>
-        <p><a href="/sp51.html">Open Frontend Application</a></p>
+        <p><a href="/">Open Frontend Application</a></p>
         
         <h2>📝 Quick Test:</h2>
         <p>Test the API: <a href="/api/health">/api/health</a></p>
@@ -256,6 +256,11 @@ app.get('/', (req, res) => {
     </body>
     </html>
   `);
+});
+
+// Root route - Load Website
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/sp51.html'));
 });
 
 initDb().then(() => {
