@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "CityEase Full-Stack Application",
   "scripts": {
+    "start": "npm run start:backend",
     "install:backend": "cd backend && npm install",
     "start:backend": "cd backend && npm run start",
     "dev:backend": "cd backend && npm run dev",
